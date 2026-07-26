@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import api from "../api/axios";
 
 export default function ProductCard({ product }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -13,28 +14,18 @@ export default function ProductCard({ product }) {
     }
 
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/wishlist/${product._id}`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${userInfo.token}`,
-          },
-        }
-      );
+      const { data } = await api.post(`/wishlist/${product._id}`);
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        alert(data.message || "Wishlist failed");
-        return;
-      }
-
-      setIsWishlisted(!isWishlisted);
+      setIsWishlisted((prev) => !prev);
       alert(data.message);
     } catch (error) {
-      console.error(error);
-      alert("Server error");
+      console.error("Wishlist Error:", error);
+
+      if (error.response?.data?.message) {
+        alert(error.response.data.message);
+      } else {
+        alert("Server error");
+      }
     }
   };
 
