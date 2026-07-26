@@ -1,5 +1,11 @@
 # ShopEasy - AI-Based E-Commerce Platform (MERN + Python AI)
 
+ShopEasy is a full-stack AI-powered e-commerce web application built using the following architecture:
+- **React Frontend**: A dynamic, responsive user interface built using React and Vite.
+- **Express Backend API**: A Node.js and Express REST API managing authentication, products, cart/wishlist state, and order workflows.
+- **MongoDB Atlas**: A cloud MongoDB database storing products, users, cart sessions, and orders.
+- **AI Microservice**: A Python FastAPI service providing content-based recommendations and NLP smart product search.
+
 Idhu oru Amazon-madhiri e-commerce website. Backend Node.js/Express + MongoDB,
 Frontend React.js, AI features (recommendation + smart search) Python FastAPI la irukku.
 
@@ -54,6 +60,40 @@ Frontend run aagum -> http://localhost:3000
 ## ✅ Now Everything is Connected!
 - React (3000) --> Node.js API (5000) --> MongoDB
 - Node.js (5000) --> Python AI Service (8000) --> back to Node --> React
+
+## 🌐 Deployment Architecture
+
+ShopEasy is designed to run with a single public entry point for users, keeping the backend services hidden behind the scenes:
+
+```
+        User (Web Browser)
+               │
+               ▼
+     [Single Frontend URL] (e.g., Vercel / Netlify)
+      (React + Vite Web App)
+               │
+               ▼ (Internally routes calls via VITE_API_URL)
+     [Backend API URL] (e.g., Render / Fly.io / Heroku)
+      (Node.js + Express REST API)
+          /         \
+         /           \
+        ▼             ▼
+ [MongoDB Atlas]   [AI Service URL] (FastAPI Microservice)
+(Cloud Database)   (TF-IDF + Cosine Similarity Engine)
+```
+
+### Environment Configuration
+
+To deploy the application securely, configure the following environment variables:
+
+#### 1. Frontend Client Configuration (`client/.env` or Vercel Environment Settings)
+* `VITE_API_URL`: The public URL of the deployed Express backend (e.g., `https://shopeasy-ai-ecommerce-k5u7.onrender.com/api`).
+
+#### 2. Backend Server Configuration (`server/.env` or Render/Heroku Environment Settings)
+* `PORT`: Port the server runs on (defaults to 5000).
+* `MONGO_URI`: The MongoDB Atlas connection string (use cluster user credentials).
+* `JWT_SECRET`: Secure key to sign and verify JSON Web Tokens.
+* `AI_SERVICE_URL`: The deployed URL of the FastAPI AI Service (e.g., `https://shopeasy-ai-service.onrender.com`).
 
 ## 🧠 AI Features Explained
 1. **Product Recommendation** (`/api/ai/recommend/:productId`)

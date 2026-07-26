@@ -2,7 +2,9 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://shopeasy-ai-ecommerce-k5u7.onrender.com/api/",
+  baseURL: import.meta.env.VITE_API_URL 
+    ? (import.meta.env.VITE_API_URL.endsWith("/") ? import.meta.env.VITE_API_URL : `${import.meta.env.VITE_API_URL}/`) 
+    : "https://shopeasy-ai-ecommerce-k5u7.onrender.com/api/",
 });
 
 // Login token automatic-a attach pannum
